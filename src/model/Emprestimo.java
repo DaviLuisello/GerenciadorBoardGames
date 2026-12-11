@@ -17,6 +17,13 @@ public class Emprestimo {
         this.dataDevolucao = null;
     }
 
+    public Emprestimo(int idJogo, String nomeAmigo, LocalDate dataEmprestimo, LocalDate dataDevolucao) {
+    this.idJogo = idJogo;
+    this.nomeAmigo = nomeAmigo;
+    this.dataEmprestimo = dataEmprestimo;
+    this.dataDevolucao = dataDevolucao;
+}
+
     public void registrarDevolucao(LocalDate dataDevolucao) {
         this.dataDevolucao = dataDevolucao;
     }
@@ -51,6 +58,11 @@ public class Emprestimo {
         String dev = (dataDevolucao != null) ? dataDevolucao.toString() : "ATIVO";
         return idJogo + ";" + nomeAmigo + ";" + dataEmprestimo.toString() + ";" + dev; 
     }
+
+    public String toCSV() {
+    String dev = (dataDevolucao != null) ? dataDevolucao.toString() : "null";
+    return idJogo + ";" + nomeAmigo + ";" + dataEmprestimo.toString() + ";" + dev;
+}
 
     @Override public String toString(){
         String situacao = isAtivo()

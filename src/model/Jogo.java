@@ -21,6 +21,15 @@ public class Jogo{
             this.emprestado = false;
         }
     
+    public Jogo(int id, String nome, int minJogadores, int maxJogadores, int tempoMedioMinutos, boolean emprestado) {
+    this.id = id;
+    this.nome = nome;
+    this.minjogadores = minJogadores;
+    this.maxjogadores = maxJogadores;
+    this.tempomediominutos = tempoMedioMinutos;
+    this.emprestado = emprestado;
+}
+
 public boolean suportaJogadores(int quantidade){
     if(quantidade <= maxjogadores && quantidade >= minjogadores){
         return true;
@@ -56,6 +65,11 @@ public String toCsv(){
     String resposta = id + ";" + nome + ";" + minjogadores + ";" + maxjogadores + ";" 
     + tempomediominutos + ";" + emprestado ;
     return resposta; 
+}
+
+public String toCSV() {
+    return id + ";" + nome + ";" + minjogadores + ";" + maxjogadores + ";" + tempomediominutos 
+    + ";" + emprestado;
 }
 
 @Override public String toString(){
